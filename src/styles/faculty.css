@@ -1,0 +1,21 @@
+/* --- Global Variables --- */
+:root {
+    --svsu-blue: #2a2a5e;
+    --svsu-orange: #f39c12;
+    --svsu-gold: #e6ca8a;
+    --text-dark: #333;
+    --text-light: #f4f4f4;
+    --bg-white: #ffffff;
+}
+
+.faculty-container {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .faculty-container {
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,137 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+@theme {
+    --font-sans: "Outfit", "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+@layer base {
+    body {
+        @apply antialiased min-h-screen;
+        background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+        color: #ffffff;
+        font-family: 'Outfit', 'Inter', sans-serif;
+    }
+}
+
+
+
+/* Footer styles */
+.site-footer {
+    background: #222;
+    color: #fff;
+    padding: 40px 20px;
+    font-family: 'Inter', sans-serif;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 200px;
+    margin: 10px;
+}
+
+.footer-logo {
+    font-size: 1.8em;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.footer-section h3 {
+    font-size: 1.2em;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #6ee7b7;
+    /* Matching site accent */
+    padding-bottom: 5px;
+}
+
+.footer-section p {
+    font-size: 0.9em;
+    line-height: 1.6;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section ul li {
+    margin-bottom: 10px;
+}
+
+.footer-section a {
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-section a:hover {
+    color: #6ee7b7;
+}
+
+/* Matching site accent */
+.social-links {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.social-links a {
+    font-size: 1.5em;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #444;
+    margin-top: 20px;
+}
+
+.footer-bottom a {
+    color: #fff;
+    margin: 0 10px;
+}
+
+.footer-bottom a:hover {
+    color: #6ee7b7;
+}
+
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-section {
+        margin-bottom: 20px;
+    }
+
+    .social-links {
+        justify-content: center;
+    }
+}
+
+/* STYLES FOR MEGAMENU */
+.topic-link {
+    color: #d1d5db;
+    /* text-gray-300 */
+    transition-property: color;
+    transition-duration: 200ms;
+}
+
+.topic-link:hover {
+    color: #2dd4bf;
+    /* text-teal-400 */
+}
+
+.megamenu-panel {
+    -webkit-tap-highlight-color: transparent;
+}
