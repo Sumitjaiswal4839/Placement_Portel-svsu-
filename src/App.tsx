@@ -1,17 +1,23 @@
+import React, { Suspense } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
-import HomePage from './pages/HomePage';
-import TechnologiesPage from './pages/TechnologiesPage';
-import FacultyLoginPage from './pages/FacultyLoginPage';
-import StudentLoginPage from './pages/StudentLoginPage';
-import AdminLoginPage from './pages/AdminLoginPage';
-import StudentPage from './pages/StudentPage';
-import AdminPage from './pages/AdminPage';
-import FacultyDashboard from './pages/FacultyDashboard';
-import PreparationPage from './pages/PreparationPage';
-import NotFoundPage from './pages/NotFoundPage';
 import NewsTicker from './components/NewsTicker';
 import ProtectedRoute from './components/ProtectedRoute';
+
+// Lazy loaded pages
+const HomePage = React.lazy(() => import('./pages/HomePage'));
+const TechnologiesPage = React.lazy(() => import('./pages/TechnologiesPage'));
+const FacultyLoginPage = React.lazy(() => import('./pages/FacultyLoginPage'));
+const StudentLoginPage = React.lazy(() => import('./pages/StudentLoginPage'));
+const AdminLoginPage = React.lazy(() => import('./pages/AdminLoginPage'));
+const RecruiterLoginPage = React.lazy(() => import('./pages/RecruiterLoginPage'));
+const StudentPage = React.lazy(() => import('./pages/StudentPage'));
+const AdminPage = React.lazy(() => import('./pages/AdminPage'));
+const RecruiterDashboard = React.lazy(() => import('./pages/RecruiterDashboard'));
+const FacultyDashboard = React.lazy(() => import('./pages/FacultyDashboard'));
+const PreparationPage = React.lazy(() => import('./pages/PreparationPage'));
+const OpportunitiesPage = React.lazy(() => import('./pages/OpportunitiesPage'));
+const NotFoundPage = React.lazy(() => import('./pages/NotFoundPage'));
 
 function AppContent() {
   const location = useLocation();
@@ -22,35 +28,44 @@ function AppContent() {
     <>
       <NewsTicker />
       {!isDashboard && <Navbar />}
-      <Routes>
-        <Route path='/' element={<HomePage />} />
-        <Route path='/preparation' element={<PreparationPage />} />
-        <Route path='/technologies' element={<TechnologiesPage />} />
-        
-        {/* Auth routes */}
-        <Route path='/faculty' element={<FacultyLoginPage />} />
-        <Route path='/student' element={<StudentLoginPage />} />
-        <Route path='/admin' element={<AdminLoginPage />} />
+      <Suspense fallback={<div className="flex h-screen items-center justify-center text-white">Loading...</div>}>
+        <Routes>
+          <Route path='/' element={<HomePage />} />
+          <Route path='/preparation' element={<PreparationPage />} />
+          <Route path='/technologies' element={<TechnologiesPage />} />
+          <Route path='/opportunities' element={<OpportunitiesPage />} />
+          
+          {/* Auth routes */}
+          <Route path='/faculty' element={<FacultyLoginPage />} />
+          <Route path='/student' element={<StudentLoginPage />} />
+          <Route path='/admin' element={<AdminLoginPage />} />
+          <Route path='/recruiter' element={<RecruiterLoginPage />} />
 
-        {/* Dashboards (Protected) */}
-        <Route path='/faculty-panel' element={
-          <ProtectedRoute roleRequired="faculty">
-            <FacultyDashboard />
-          </ProtectedRoute>
-        } />
-        <Route path='/student-dashboard' element={
-          <ProtectedRoute roleRequired="student">
-            <StudentPage />
-          </ProtectedRoute>
-        } />
-        <Route path='/admin-panel' element={
-          <ProtectedRoute roleRequired="admin">
-            <AdminPage />
-          </ProtectedRoute>
-        } />
-        
-        <Route path='*' element={<NotFoundPage />} />
-      </Routes>
+          {/* Dashboards (Protected) */}
+          <Route path='/faculty-panel' element={
+            <ProtectedRoute roleRequired="faculty">
+              <FacultyDashboard />
+            </ProtectedRoute>
+          } />
+          <Route path='/student-dashboard' element={
+            <ProtectedRoute roleRequired="student">
+              <StudentPage />
+            </ProtectedRoute>
+          } />
+          <Route path='/admin-panel' element={
+            <ProtectedRoute roleRequired="admin">
+              <AdminPage />
+            </ProtectedRoute>
+          } />
+          <Route path='/recruiter-panel' element={
+            <ProtectedRoute roleRequired="recruiter">
+              <RecruiterDashboard />
+            </ProtectedRoute>
+          } />
+          
+          <Route path='*' element={<NotFoundPage />} />
+        </Routes>
+      </Suspense>
     </>
   );
 }

@@ -5,6 +5,7 @@ import './styles/globals.css'
 import App from './App.tsx'
 import { AuthProvider } from './context/AuthContext.jsx'
 import { ThemeProvider } from './context/ThemeContext.jsx'
+import './lib/sentry'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -1,0 +1,25 @@
+{
+  "users": [
+    {
+      "uid": "demo-student-1",
+      "name": "Alice Demo",
+      "role": "student",
+      "cgpa": 8.5,
+      "skills": ["React", "Python"]
+    },
+    {
+      "uid": "demo-faculty-1",
+      "name": "Prof. Demo",
+      "role": "faculty"
+    }
+  ],
+  "drives": [
+    {
+      "companyName": "ExampleCo",
+      "jobRole": "Intern Developer",
+      "ctc": "Internship",
+      "minCGPA": 7.0,
+      "status": "active"
+    }
+  ]
+}

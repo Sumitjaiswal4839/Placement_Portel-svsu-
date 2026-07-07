@@ -1,0 +1,56 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Function to check if the user is an admin
+    function isAdmin() {
+      return request.auth != null && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    match /users/{userId} {
+      // Anyone authenticated can read user profiles
+      allow read: if request.auth != null;
+      
+      // On creation, a user cannot create an 'admin' role, 
+      // they can only create 'student' or 'pending_faculty'.
+      // They must also only create their own document.
+      allow create: if request.auth != null 
+                    && request.auth.uid == userId
+                    && request.resource.data.role in ['student', 'pending_faculty'];
+      
+      // On update, users can update their own profile, but CANNOT change their role to 'admin'
+      // Admins can update any profile (like approving faculty).
+      allow update: if (request.auth != null && request.auth.uid == userId && request.resource.data.role == resource.data.role)
+                    || isAdmin();
+                    
+      // Only admins can delete users
+      allow delete: if isAdmin();
+
+      // Nested collections inside user doc (like prep_scores)
+      match /prep_scores/{scoreId} {
+        allow read, write: if request.auth != null && (request.auth.uid == userId || isAdmin());
+      }
+    }
+
+    match /jobs/{jobId} {
+      allow read: if request.auth != null;
+      // Admins and approved faculty can create/update jobs
+      allow create, update: if request.auth != null && 
+        (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin', 'faculty']);
+      allow delete: if isAdmin();
+    }
+
+    match /notifications/{notifId} {
+      allow read: if request.auth != null;
+      // Only admins can create or delete broadcasts
+      allow write, delete: if isAdmin();
+    }
+    
+    match /drives/{driveId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && 
+        (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin', 'faculty']);
+    }
+  }
+}

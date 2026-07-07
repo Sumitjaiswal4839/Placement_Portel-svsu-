@@ -13,12 +13,10 @@ dist-ssr
 *.local
 
 # Secrets and Configs
-.env
 backend/serviceAccountKey.json
 serviceAccountKey.json
 
 # Editor directories and files
-.vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
@@ -27,3 +25,4 @@ serviceAccountKey.json
 *.njsproj
 *.sln
 *.sw?
+config.bat
